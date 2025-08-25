@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* World Time Converter Design System - Sleek & Modern */
+
+@layer base {
+  :root {
+    /* Base colors - Deep space theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    
+    /* Primary - Electric blue gradient */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 196 100% 70%;
+    
+    /* Secondary - Deep purple */
+    --secondary: 260 60% 15%;
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Accent - Teal highlight */
+    --accent: 180 100% 40%;
+    --accent-foreground: 0 0% 98%;
+    
+    /* Muted - Dark glass */
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 65%;
+    
+    /* Glass cards */
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 95%;
+    --glass: 240 10% 15%;
+    
+    /* Borders and inputs */
+    --border: 240 6% 20%;
+    --input: 240 6% 18%;
+    --ring: 217 91% 60%;
+    
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Popover */
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 95%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(196 100% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(260 60% 15%), hsl(240 60% 25%));
+    --gradient-accent: linear-gradient(135deg, hsl(180 100% 40%), hsl(200 100% 50%));
+    --gradient-bg: linear-gradient(135deg, hsl(240 10% 3.9%) 0%, hsl(260 15% 8%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(240, 10%, 15%, 0.7), hsla(260, 15%, 20%, 0.5));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.3);
+    --shadow-card: 0 8px 32px hsla(240, 10%, 3%, 0.5);
+    --shadow-input: 0 4px 16px hsla(240, 10%, 3%, 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  /* Light mode (optional) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 180 100% 40%;
+    --accent-foreground: 0 0% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-bg);
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .time-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-lg;
+    background: var(--gradient-glass);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsla(240, 10%, 30%, 0.3);
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+  
+  .bounce-transition {
+    transition: var(--transition-bounce);
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
